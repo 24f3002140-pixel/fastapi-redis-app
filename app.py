@@ -4,9 +4,9 @@ import os
 
 app = FastAPI()
 
-REDIS_HOST = os.getenv('REDIS_HOST', 'localhost')
-REDIS_PORT = int(os.getenv('REDIS_PORT', 6379))
-redis_client = Redis(host=REDIS_HOST, port=REDIS_PORT, decode_responses=True)
+# THIS IS THE KEY FIX - Use REDIS_URL for Render
+REDIS_URL = os.getenv('REDIS_URL', 'redis://localhost:6379')
+redis_client = Redis.from_url(REDIS_URL, decode_responses=True)
 
 @app.get("/healthz")
 async def health_check():
